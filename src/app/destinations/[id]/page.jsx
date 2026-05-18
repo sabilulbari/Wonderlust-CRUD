@@ -1,13 +1,14 @@
+// 'use client';
 import { TravelDetailsData } from "@/app/lib/data";
+import BookingCard from "@/components/BookingCard";
 import { DeleteDialogue } from "@/components/DeleteDialogue";
 import { EditButton } from "@/components/EditButton";
-import { Card } from "@heroui/react";
+import { Card, DateField, Label } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { IoIosArrowRoundBack } from "react-icons/io";
 import { PiMapPinLine } from "react-icons/pi";
-import { RiDeleteBin6Line, RiEdit2Line } from "react-icons/ri";
 import { SlCalender } from "react-icons/sl";
 import { TiTick } from "react-icons/ti";
 
@@ -79,35 +80,9 @@ const TravelDetails = async ({ params }) => {
                 </ul>
               </div>
             </div>
-            {/* pricing and booking */}
+            {/* pricing and booking Card */}
             <div>
-              <Card className="shadow-lg p-6 rounded-lg">
-                <div>
-                  <p className="text-gray-400">Starting from</p>
-                  <h3 className="text-[#15A1BF] text-2xl font-medium">$ {price}</h3>
-                  <p className="text-gray-400">per person</p>
-                </div>
-                <div className="my-4 p-2 bg-gray-100 text-center rounded-md">
-                  <h2>05/15/2026</h2>
-                </div>
-                <div className="space-y-2">
-                  <button className="bg-[#15A1BF] text-white px-4 py-4 rounded hover:bg-[#0c6a80] duration-200 w-full cursor-pointer">Book Now</button>
-                  <ul>
-                    <li className="flex gap-1">
-                      <TiTick className="text-[#15A1BF]" />
-                      Free cancellation up to 24 hours before departure
-                    </li>
-                    <li className="flex gap-1">
-                      <TiTick className="text-[#15A1BF]" />
-                      24/7 customer support
-                    </li>
-                    <li className="flex gap-1">
-                      <TiTick className="text-[#15A1BF]" />
-                      Secure payment options
-                    </li>
-                  </ul>
-                </div>
-              </Card>
+              <BookingCard price={price} data={data} />
             </div>
           </div>
         </div>

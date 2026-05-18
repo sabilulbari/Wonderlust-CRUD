@@ -1,4 +1,4 @@
- import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { MdArrowOutward } from "react-icons/md";
 import { PiMapPinLine } from "react-icons/pi";

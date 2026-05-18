@@ -26,6 +26,17 @@ const Signup = () => {
         redirect("/login");
     }
   };
+  const handleGoogleLogin = async () => {
+      const { data, error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+      if (data) {
+          toast.success(`Logged in successfully! ${data?.user?.name}`);
+      }else{
+          toast.error(error.message);
+      }
+    };
 
   return (
     <div className="bg-gray-50 space-y-8 py-12">
@@ -142,9 +153,9 @@ const Signup = () => {
               <span style={{ background: "#fff", padding: "0 8px", color: "#aaa", fontSize: "11px" }}>or</span>
             </div>
             <div className="mt-4">
-              <Button className="w-full rounded-none border border-gray-200" variant="outline">
+              <Button onClick={handleGoogleLogin} className="w-full rounded-none border border-gray-200" variant="outline">
                 <FcGoogle />
-                Sign in with Google
+                Continue with Google
               </Button>
             </div>
             <div className="text-center mt-4">

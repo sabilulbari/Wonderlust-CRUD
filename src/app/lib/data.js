@@ -9,3 +9,10 @@ export const TravelDetailsData = async(id) =>{
     const data = await res.json()
     return data ;
 }
+
+
+export const BookingDetailsData = async (id) => {
+  const res = await fetch(`http://localhost:5000/booking/${id}`);
+  const data = await res.json();
+  return data;
+};
