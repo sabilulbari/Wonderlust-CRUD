@@ -1,9 +1,22 @@
+"use client";
+import { authClient } from '@/app/lib/auth-client';
+import { Avatar, Button } from '@heroui/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import { CgProfile } from 'react-icons/cg';
 
 const Navbar = () => {
+
+
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+
+  const handleLogout = ()=>{
+    authClient.signOut({
+      callbackURL: "/",
+    });
+  }
     return (
       <div>
         <div className="grid  grid-cols-3 items-center p-4">
@@ -36,16 +49,33 @@ const Navbar = () => {
           </div>
           <div>
             <ul className=" flex items-center justify-end gap-8 text-[16px] font-medium">
-              <li className="flex justify-betwee gap-1  items-center border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300">
-                <CgProfile className="text-xl font-normal " />
-                <Link href={"/profile"}>Profile</Link>
+              <li className="flex justify-betwee gap-2  items-center ">
+                <Avatar className="border-2  border-white hover:border-blue-400 cursor-pointer duration-300">
+                  <Avatar.Image alt="John Doe" src={user?.image} />
+                  <Avatar.Fallback>{user?.name?.charAt(0)}</Avatar.Fallback>
+                </Avatar>
+                <Link className="border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300" href={"/profile"}>
+                  Profile
+                </Link>
               </li>
-              <li className="border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300">
-                <Link href={"/login"}>Login</Link>
-              </li>
-              <li className="border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300">
-                <Link href={"/signup"}>Sign Up</Link>
-              </li>
+              {user ? (
+                <>
+                  <li>
+                    <Button onClick={handleLogout} className="rounded-none" variant="danger">
+                      Logout
+                    </Button>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li className="border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300">
+                    <Link href={"/login"}>Login</Link>
+                  </li>
+                  <li className="border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300">
+                    <Link href={"/signup"}>Sign Up</Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>
