@@ -44,7 +44,7 @@ const Navbar = () => {
                 <Link href={"/login"}>Login</Link>
               </li>
               <li className="border-b-2 border-white hover:border-blue-400 hover:text-blue-500 transition duration-300">
-                <Link href={"/sign-up"}>Sign Up</Link>
+                <Link href={"/signup"}>Sign Up</Link>
               </li>
             </ul>
           </div>

@@ -23,7 +23,8 @@ const AddDestinations = () => {
         console.log(data);
     }
   return (
-    <div>
+    <div className="container mx-auto mt-15">
+      <h2 className="text-5xl ">Add New Travel Package</h2>
       <Card className="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md border border-cyan-100">
         <form onSubmit={onSubmit} className="p-10 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

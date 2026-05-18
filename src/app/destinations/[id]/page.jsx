@@ -1,4 +1,6 @@
 import { TravelDetailsData } from "@/app/lib/data";
+import { DeleteDialogue } from "@/components/DeleteDialogue";
+import { EditButton } from "@/components/EditButton";
 import { Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,38 +13,27 @@ import { TiTick } from "react-icons/ti";
 
 const TravelDetails = async ({ params }) => {
   const { id } = await params;
-  console.log(id);
   const data = await TravelDetailsData(id);
   const { imageUrl, destinationName, country, category, price, duration, departureDate, description } = data;
-  console.log(data);
   return (
     <div className="container mx-auto space-y-4 mt-10">
       {/* left side */}
       <div className="flex justify-between">
-        <Link href="/destinations" className="flex text-xl text-gray-500 items-center gap-2 cursor-pointer hover:text-blue-400">
+        <Link href="/destinations" className="flex text-xl text-gray-500 items-center gap-2 cursor-pointer hover:text-blue-400 duration-300">
           <IoIosArrowRoundBack /> <h3>Back to Destinations</h3>
         </Link>
 
         {/* Button */}
         <div className="flex gap-2">
-          <button className="border flex items-center justify-center gap-1 px-4 py-2  border-blue-300 hover:bg-blue-50 text-blue-400 duration-300">
-            <span>
-              <RiEdit2Line />
-            </span>
-            <p>Edit</p>
-          </button>
-          <button className="border flex items-center justify-center gap-1 px-4 py-2  border-red-300 hover:bg-red-50 text-red-400 duration-300">
-            <span>
-              <RiDeleteBin6Line />
-            </span>
-            <p>Cancle</p>
-          </button>
+          <EditButton data={data} />
+
+          <DeleteDialogue data={data} />
         </div>
       </div>
       <div className="space-y-4">
         {/* image */}
         <div>
-          <Image className=" w-full h-[800px] relative" src={imageUrl} alt={destinationName} height={200} width={1000} />
+          <Image className=" w-full h-200 relative" src={imageUrl} alt={destinationName} height={200} width={1000} />
         </div>
 
         <hr className="text-gray-300" />
